@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZENITSU</title>
+
+  <!-- Heading font -->
+  <link href="https://fonts.cdnfonts.com/css/supernova-2" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent-yellow: #ffd400;
+      --bg-overlay: rgba(0, 0, 0, 0.45);
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Supernova', system-ui, Arial, sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .bg-video-wrap {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: -2;
+    }
+
+    .bg-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bg-dim {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.5));
+      z-index: -1;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px;
+      box-sizing: border-box;
+    }
+
+    .title {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(36px, 8vw, 96px);
+      letter-spacing: 6px;
+      color: var(--accent-yellow);
+      text-align: center;
+      text-shadow: 0 0 12px rgba(255,255,255,0.6), 0 0 28px rgba(255,255,255,0.35);
+      filter: drop-shadow(0 6px 18px rgba(255,255,255,0.25));
+      margin: 0;
+      font-weight: 700;
+      z-index: 10;
+    }
+
+    .row {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 150px;
+    }
+
+    .card {
+      width: 220px;
+      height: 220px;
+      max-width: 22vw;
+      max-height: 22vw;
+      min-width: 160px;
+      min-height: 160px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 0 20px rgba(255,200,0,0.06) inset;
+      position: relative;
+      transition: transform .28s ease, box-shadow .28s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .card:hover { transform: translateY(-8px) scale(1.02); }
+    .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    @keyframes glowFloat {
+      0% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.01); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .glow {
+      box-shadow: 0 0 28px rgba(255,255,255,0.12), 0 0 80px rgba(255,255,255,0.06);
+      animation: glowFloat 4s ease-in-out infinite;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-overlay);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+
+    .overlay.visible { opacity: 1; pointer-events: auto; }
+
+    .overlay-content {
+      max-width: 95vw;
+      max-height: 85vh;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay-content img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+
+    .back-btn {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      z-index: 60;
+      border: 0;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    .music-control {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .music-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      font-size: 24px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    @media (max-width:640px) {
+      .row { gap: 12px; flex-wrap: wrap; margin-top: 120px; }
+      .card { width: 34vw; height: 34vw; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Video -->
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video autoplay muted loop playsinline>
+      <source src="c:/Users/ADMIN/Downloads/zenitsu.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="bg-dim"></div>
+
+  <h1 class="title">ZENITSU</h1>
+
+  <main class="container">
+    <div class="row">
+      <div class="card glow" data-src="https://wallpaperaccess.com/full/2243164.jpg">
+        <img src="https://wallpaperaccess.com/full/2243164.jpg" alt="Zenitsu 1">
+      </div>
+      <div class="card glow" data-src="https://www.kolpaper.com/wp-content/uploads/2020/11/4K-Zenitsu-Wallpaper.jpg">
+        <img src="https://www.kolpaper.com/wp-content/uploads/2020/11/4K-Zenitsu-Wallpaper.jpg" alt="Zenitsu 2">
+      </div>
+      <div class="card glow" data-src="https://images.wallpapersden.com/image/download/zenitsu-agatsuma-anime-art_a2xnbm2UmZqaraWkpJRnamVlrWZraGw.jpg">
+        <img src="https://images.wallpapersden.com/image/download/zenitsu-agatsuma-anime-art_a2xnbm2UmZqaraWkpJRnamVlrWZraGw.jpg" alt="Zenitsu 3">
+      </div>
+    </div>
+  </main>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay">
+    <div class="overlay-content">
+      <button id="backBtn" class="back-btn">Back</button>
+      <img id="overlayImage" src="" alt="Expanded view">
+    </div>
+  </div>
+
+  <!-- Background Audio -->
+  <audio id="bgMusic" src="c:\Users\ADMIN\Downloads\𝙈𝙊𝙉𝙏𝘼𝙂𝙀𝙈 𝙓𝙊𝙉𝘼𝘿𝘼 - 𝙈𝙓𝙕𝙄, 𝘿𝙟 𝙎𝙖𝙢𝙞𝙧, 𝘿𝙅 𝙅𝙖𝙫𝙞26 (𝙎𝙪𝙥𝙚𝙧 𝙎𝙡𝙤𝙬𝙚𝙙) _ 𝙊𝙨𝙖𝙧𝙖𝙜𝙞.mp3"loop></audio> 
+  <!-- 👆 Replace "music.mp3" with your file path -->
+
+  <!-- Mute/Unmute Button -->
+  <div class="music-control">
+    <button id="muteToggle" class="music-btn" aria-pressed="true" title="Play / Pause">🔇</button>
+  </div>
+
+  <script>
+    const audio = document.getElementById('bgMusic');
+    const muteBtn = document.getElementById('muteToggle');
+    let isMuted = true;
+
+    // Start paused (muted)
+    audio.volume = 0.5;
+
+    muteBtn.addEventListener('click', () => {
+      if (isMuted) {
+        audio.play();
+        isMuted = false;
+        muteBtn.textContent = '🔊';
+      } else {
+        audio.pause();
+        isMuted = true;
+        muteBtn.textContent = '🔇';
+      }
+    });
+
+    // Overlay Controls
+    const cards = document.querySelectorAll('.card');
+    const overlay = document.getElementById('overlay');
+    const overlayImg = document.getElementById('overlayImage');
+    const backBtn = document.getElementById('backBtn');
+
+    function openOverlay(src) {
+      overlayImg.src = src;
+      overlay.classList.add('visible');
+    }
+
+    function closeOverlay() {
+      overlay.classList.remove('visible');
+      setTimeout(() => overlayImg.src = '', 300);
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => openOverlay(card.dataset.src));
+    });
+
+    backBtn.addEventListener('click', closeOverlay);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeOverlay(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOverlay(); });
+  </script>
+</body>
+</html>
+
+
